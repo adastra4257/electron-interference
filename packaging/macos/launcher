@@ -1,0 +1,11 @@
+#!/bin/sh
+# Open the copy of the app inside this bundle. A Chromium-family browser gives
+# a window without browser chrome; otherwise it opens in the default browser.
+here="$(cd "$(dirname "$0")/../Resources/app" && pwd)"
+url="file://$(printf %s "$here" | sed "s/ /%20/g")/index.html"
+for b in "Google Chrome" "Chromium" "Brave Browser" "Microsoft Edge" "Arc"; do
+  if [ -d "/Applications/$b.app" ] || [ -d "$HOME/Applications/$b.app" ]; then
+    exec open -na "$b" --args --app="$url"
+  fi
+done
+exec open "$here/index.html"

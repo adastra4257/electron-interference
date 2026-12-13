@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Electron Interference
+GenericName=Device physics figures
+Comment=Schrödinger-equation figures of semiconductor devices and CMOS circuits
+Exec=electron-interference
+Icon=electron-interference
+Terminal=false
+Categories=Science;Physics;Electronics;
+Keywords=Schrödinger;quantum;MOSFET;semiconductor;CMOS;tunnelling;
+StartupWMClass=electron-interference

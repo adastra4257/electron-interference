@@ -1,0 +1,18 @@
+#!/bin/sh
+# Open the installed copy of Electron Interference in a window of its own.
+# Chromium-family browsers get a chrome-less app window; otherwise Firefox,
+# otherwise whatever the desktop opens HTML with. The page is self-contained,
+# so it runs from file:// with no server and no network.
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/electron-interference"
+url="file://$dir/index.html"
+
+for b in chromium-browser chromium google-chrome-stable google-chrome brave-browser microsoft-edge; do
+  if command -v "$b" >/dev/null 2>&1; then exec "$b" --app="$url" --class=electron-interference; fi
+done
+if command -v flatpak >/dev/null 2>&1; then
+  for f in org.chromium.Chromium com.google.Chrome com.brave.Browser; do
+    if flatpak info "$f" >/dev/null 2>&1; then exec flatpak run --filesystem="$dir:ro" "$f" --app="$url"; fi
+  done
+fi
+if command -v firefox >/dev/null 2>&1; then exec firefox --new-window "$url"; fi
+exec xdg-open "$url"
